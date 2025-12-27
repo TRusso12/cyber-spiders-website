@@ -1,0 +1,995 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Cyber Spiders | University of Richmond</title>
+  <meta name="description" content="Cyber Spiders is an inclusive cybersecurity community at the University of Richmond focused on ethical security skills and hands-on learning." />
+
+  <style>
+    :root{
+      --bg:#070A12;
+      --panel:rgba(255,255,255,.07);
+      --panel2:rgba(255,255,255,.04);
+      --text:rgba(255,255,255,.92);
+      --muted:rgba(255,255,255,.70);
+      --border:rgba(255,255,255,.12);
+
+      --red:#FF2E55;
+      --blue:#2B7CFF;
+
+      --max:1120px;
+      --radius:18px;
+      --shadow: 0 18px 60px rgba(0,0,0,.45);
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+      color:var(--text);
+      background:
+        radial-gradient(900px 560px at 20% 10%, rgba(43,124,255,.18), transparent 60%),
+        radial-gradient(780px 560px at 85% 25%, rgba(255,46,85,.14), transparent 55%),
+        radial-gradient(900px 680px at 50% 90%, rgba(43,124,255,.10), transparent 60%),
+        linear-gradient(180deg, #05070E, var(--bg));
+      overflow-x:hidden;
+    }
+
+    a{color:inherit;text-decoration:none}
+    img{max-width:100%;display:block}
+
+    .wrap{position:relative; z-index:1}
+
+    .container{
+      width:min(var(--max), calc(100% - 40px));
+      margin:0 auto;
+    }
+
+    /* Subtle grid overlay */
+    .grid-overlay{
+      position:fixed; inset:0;
+      pointer-events:none;
+      opacity:.16;
+      background-image:
+        linear-gradient(to right, rgba(255,255,255,.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255,255,255,.06) 1px, transparent 1px);
+      background-size: 46px 46px;
+      mask-image: radial-gradient(70% 60% at 50% 20%, black 10%, transparent 70%);
+      z-index:0;
+    }
+
+    /* Border wires (red/blue) around the viewport */
+    .wire-border{
+      position:fixed;
+      inset:10px;
+      pointer-events:none;
+      z-index:0;
+      border-radius: 28px;
+      overflow:hidden;
+      opacity:.85;
+      filter: drop-shadow(0 0 18px rgba(43,124,255,.18)) drop-shadow(0 0 18px rgba(255,46,85,.14));
+    }
+    .wire-border:before{
+      content:"";
+      position:absolute; inset:0;
+      border-radius: 28px;
+      border: 1px solid rgba(255,255,255,.08);
+      background:
+        linear-gradient(90deg,
+          transparent 0%,
+          rgba(43,124,255,.0) 6%,
+          rgba(43,124,255,.55) 18%,
+          rgba(43,124,255,.0) 34%,
+          rgba(255,46,85,.0) 50%,
+          rgba(255,46,85,.55) 66%,
+          rgba(255,46,85,.0) 82%,
+          transparent 100%) top / 100% 2px no-repeat,
+
+        linear-gradient(90deg,
+          transparent 0%,
+          rgba(255,46,85,.0) 8%,
+          rgba(255,46,85,.55) 22%,
+          rgba(255,46,85,.0) 40%,
+          rgba(43,124,255,.0) 55%,
+          rgba(43,124,255,.55) 70%,
+          rgba(43,124,255,.0) 88%,
+          transparent 100%) bottom / 100% 2px no-repeat,
+
+        linear-gradient(180deg,
+          transparent 0%,
+          rgba(43,124,255,.0) 10%,
+          rgba(43,124,255,.55) 26%,
+          rgba(43,124,255,.0) 42%,
+          rgba(255,46,85,.0) 58%,
+          rgba(255,46,85,.55) 74%,
+          rgba(255,46,85,.0) 90%,
+          transparent 100%) left / 2px 100% no-repeat,
+
+        linear-gradient(180deg,
+          transparent 0%,
+          rgba(255,46,85,.0) 12%,
+          rgba(255,46,85,.55) 28%,
+          rgba(255,46,85,.0) 46%,
+          rgba(43,124,255,.0) 60%,
+          rgba(43,124,255,.55) 76%,
+          rgba(43,124,255,.0) 92%,
+          transparent 100%) right / 2px 100% no-repeat;
+      opacity:.9;
+    }
+    .wire-border:after{
+      content:"";
+      position:absolute; inset:0;
+      border-radius: 28px;
+      background:
+        radial-gradient(circle at 10% 8%, rgba(43,124,255,.85) 0 2px, transparent 3px),
+        radial-gradient(circle at 32% 8%, rgba(255,46,85,.80) 0 2px, transparent 3px),
+        radial-gradient(circle at 66% 8%, rgba(43,124,255,.80) 0 2px, transparent 3px),
+        radial-gradient(circle at 90% 8%, rgba(255,46,85,.85) 0 2px, transparent 3px),
+
+        radial-gradient(circle at 10% 92%, rgba(255,46,85,.85) 0 2px, transparent 3px),
+        radial-gradient(circle at 34% 92%, rgba(43,124,255,.80) 0 2px, transparent 3px),
+        radial-gradient(circle at 68% 92%, rgba(255,46,85,.80) 0 2px, transparent 3px),
+        radial-gradient(circle at 90% 92%, rgba(43,124,255,.85) 0 2px, transparent 3px),
+
+        radial-gradient(circle at 8% 25%, rgba(43,124,255,.85) 0 2px, transparent 3px),
+        radial-gradient(circle at 8% 55%, rgba(255,46,85,.85) 0 2px, transparent 3px),
+        radial-gradient(circle at 8% 78%, rgba(43,124,255,.80) 0 2px, transparent 3px),
+
+        radial-gradient(circle at 92% 25%, rgba(255,46,85,.85) 0 2px, transparent 3px),
+        radial-gradient(circle at 92% 55%, rgba(43,124,255,.85) 0 2px, transparent 3px),
+        radial-gradient(circle at 92% 78%, rgba(255,46,85,.80) 0 2px, transparent 3px);
+      opacity:.65;
+      filter: blur(.1px);
+    }
+
+    /* NAV */
+    .nav{
+      position:sticky;
+      top:0;
+      z-index:10;
+      backdrop-filter: blur(12px);
+      background: rgba(5,7,14,.68);
+      border-bottom: 1px solid rgba(255,255,255,.08);
+    }
+    .nav-inner{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:16px;
+      padding:14px 0;
+    }
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      min-width: 180px;
+    }
+    .brand .mark{
+      width:40px; height:40px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, rgba(43,124,255,.25), rgba(255,46,85,.22));
+      border: 1px solid rgba(255,255,255,.12);
+      box-shadow: 0 12px 40px rgba(0,0,0,.35);
+      display:grid;
+      place-items:center;
+      overflow:hidden;
+    }
+    .brand .mark img{
+      width:100%; height:100%;
+      object-fit:cover;
+    }
+    .brand .title{
+      display:flex;
+      flex-direction:column;
+      line-height:1.05;
+    }
+    .brand .title strong{font-size:14px; letter-spacing:.3px}
+    .brand .title span{font-size:12px; color:var(--muted)}
+
+    .nav-links{
+      display:flex;
+      align-items:center;
+      gap:16px;
+      flex-wrap:wrap;
+      justify-content:flex-end;
+    }
+    .nav-links a{
+      font-size:13px;
+      color:var(--muted);
+      padding:8px 10px;
+      border-radius: 12px;
+      border: 1px solid transparent;
+      transition: .2s ease;
+    }
+    .nav-links a:hover{
+      color:var(--text);
+      background: rgba(255,255,255,.06);
+      border-color: rgba(255,255,255,.10);
+    }
+
+    /* CARDS */
+    .card{
+      border-radius: var(--radius);
+      border: 1px solid rgba(255,255,255,.12);
+      background: linear-gradient(180deg, rgba(255,255,255,.07), rgba(255,255,255,.03));
+      box-shadow: var(--shadow);
+    }
+
+    /* HERO */
+    .hero{
+      padding: 30px 0 18px;
+    }
+
+    /* Massive centered logo with fade into page */
+    .hero-logo{
+      position:relative;
+      margin: 8px auto 14px;
+      width: min(720px, 92vw);
+      border-radius: 28px;
+      overflow:hidden;
+      border: 1px solid rgba(255,255,255,.10);
+      background: rgba(0,0,0,.14);
+      box-shadow: 0 30px 90px rgba(0,0,0,.55);
+    }
+    .hero-logo img{
+      width:100%;
+      height:auto;
+      display:block;
+      transform: scale(1.01);
+      filter: saturate(1.02);
+    }
+    .hero-logo:after{
+      content:"";
+      position:absolute;
+      inset:0;
+      background:
+        radial-gradient(900px 380px at 50% 35%, rgba(43,124,255,.10), transparent 55%),
+        radial-gradient(900px 380px at 50% 40%, rgba(255,46,85,.08), transparent 55%),
+        linear-gradient(to bottom, rgba(7,10,18,0) 0%, rgba(7,10,18,.0) 55%, rgba(7,10,18,.75) 82%, rgba(7,10,18,1) 100%);
+      pointer-events:none;
+    }
+
+    .hero-main{
+      padding: 24px 24px 22px;
+      position:relative;
+      overflow:hidden;
+      text-align:center;
+    }
+    .hero-main:before{
+      content:"";
+      position:absolute;
+      inset:-2px;
+      background:
+        radial-gradient(800px 260px at 20% 15%, rgba(43,124,255,.22), transparent 60%),
+        radial-gradient(700px 260px at 80% 35%, rgba(255,46,85,.18), transparent 55%);
+      opacity:.95;
+      pointer-events:none;
+      filter: blur(6px);
+    }
+    .hero-main > *{position:relative}
+
+    .kicker{
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      padding:8px 12px;
+      border: 1px solid rgba(255,255,255,.12);
+      background: rgba(0,0,0,.18);
+      border-radius:999px;
+      font-size:12px;
+      color:var(--muted);
+    }
+    .dot{
+      width:8px;height:8px;border-radius:99px;
+      background: linear-gradient(90deg, var(--blue), var(--red));
+      box-shadow: 0 0 0 4px rgba(43,124,255,.08);
+    }
+
+    h1{
+      margin:14px 0 10px;
+      font-size: clamp(34px, 5vw, 54px);
+      letter-spacing:-.8px;
+      line-height:1.03;
+    }
+    .lead{
+      margin: 0 auto 10px;
+      color: var(--muted);
+      font-size: 15.5px;
+      line-height: 1.65;
+      max-width: 70ch;
+    }
+
+    .hero-grid{
+      display:grid;
+      grid-template-columns: 1.05fr .95fr;
+      gap: 18px;
+      align-items:stretch;
+      margin-top: 14px;
+    }
+    @media (max-width: 920px){
+      .hero-grid{grid-template-columns:1fr}
+    }
+
+    .hero-side{
+      padding: 18px;
+      display:flex;
+      flex-direction:column;
+      gap: 14px;
+    }
+    .side-block{
+      padding: 14px;
+      border-radius: 16px;
+      border: 1px solid rgba(255,255,255,.10);
+      background: rgba(0,0,0,.12);
+      text-align:left;
+    }
+    .side-block h3{
+      margin:0 0 6px;
+      font-size: 14px;
+      letter-spacing:.2px;
+    }
+    .side-block p{
+      margin:0;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.55;
+    }
+
+    .cta-row{
+      display:flex;
+      gap:12px;
+      flex-wrap:wrap;
+      justify-content:center;
+      margin-top: 14px;
+    }
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      padding: 11px 14px;
+      border-radius: 14px;
+      border: 1px solid rgba(255,255,255,.14);
+      background: rgba(255,255,255,.06);
+      color: var(--text);
+      font-size: 13px;
+      transition: .2s ease;
+      user-select:none;
+    }
+    .btn:hover{
+      transform: translateY(-1px);
+      background: rgba(255,255,255,.09);
+      border-color: rgba(255,255,255,.20);
+    }
+    .btn-primary{
+      border: 1px solid rgba(255,255,255,.18);
+      background: linear-gradient(90deg, rgba(43,124,255,.25), rgba(255,46,85,.22));
+    }
+    .btn-primary:hover{
+      background: linear-gradient(90deg, rgba(43,124,255,.33), rgba(255,46,85,.28));
+    }
+
+    /* SECTIONS */
+    section{
+      padding: 30px 0;
+    }
+
+    .section-title{
+      display:flex;
+      align-items:flex-end;
+      justify-content:space-between;
+      gap: 14px;
+      margin: 10px 0 16px;
+      flex-wrap:wrap;
+    }
+    .section-title h2{
+      margin:0;
+      font-size: clamp(28px, 3.2vw, 42px);
+      letter-spacing:-.4px;
+      line-height:1.05;
+    }
+    .section-title p{
+      margin:0;
+      color: var(--muted);
+      font-size: 13.5px;
+      line-height: 1.6;
+      max-width: 72ch;
+    }
+
+    .grid-3{
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+    @media (max-width: 860px){
+      .grid-3{grid-template-columns:1fr}
+    }
+    .mini{
+      padding: 16px;
+      border-radius: 18px;
+      border: 1px solid rgba(255,255,255,.12);
+      background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.03));
+    }
+    .mini .tag{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+    .chip{
+      width:12px;height:12px;border-radius:4px;
+      background: linear-gradient(135deg, var(--blue), var(--red));
+      opacity:.9;
+    }
+    .mini h3{
+      margin:0 0 8px;
+      font-size: 16px;
+      letter-spacing:.1px;
+    }
+    .mini p{
+      margin:0;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.65;
+    }
+
+    /* TEAM */
+    .team-grid{
+      display:grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 14px;
+    }
+    @media (max-width: 1200px){
+      .team-grid{grid-template-columns: repeat(3, 1fr)}
+    }
+    @media (max-width: 860px){
+      .team-grid{grid-template-columns: repeat(2, 1fr)}
+    }
+    @media (max-width: 520px){
+      .team-grid{grid-template-columns: 1fr}
+    }
+
+    .person{
+      padding: 14px;
+      border-radius: 18px;
+      border: 1px solid rgba(255,255,255,.12);
+      background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.03));
+      overflow:hidden;
+      display:flex;
+      flex-direction:column;
+      gap: 10px;
+      min-height: 420px;
+    }
+    .headshot{
+      width:100%;
+      aspect-ratio: 1 / 1;
+      border-radius: 16px;
+      overflow:hidden;
+      border: 1px solid rgba(255,255,255,.10);
+      background: rgba(0,0,0,.16);
+    }
+    .headshot img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+    }
+    .person strong{
+      display:block;
+      font-size: 14px;
+      letter-spacing:.2px;
+    }
+
+    /* FIX #1: spacing between name and role */
+    .role{
+      display:block;
+      font-size: 12px;
+      color: var(--muted);
+      line-height:1.35;
+      margin-top: 6px; /* was squeezed before */
+    }
+
+    .bio{
+      margin:0;
+      color: var(--muted);
+      font-size: 12.8px;
+      line-height: 1.6;
+    }
+    .person-links{
+      margin-top:auto;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:10px;
+      border-top: 1px solid rgba(255,255,255,.10);
+      padding-top: 10px;
+    }
+    .linkedin{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      font-size: 12.5px;
+      color: rgba(255,255,255,.82);
+      padding: 9px 10px;
+      border-radius: 12px;
+      border: 1px solid rgba(255,255,255,.12);
+      background: rgba(0,0,0,.14);
+      transition: .2s ease;
+    }
+    .linkedin:hover{
+      transform: translateY(-1px);
+      border-color: rgba(255,255,255,.20);
+      background: rgba(255,255,255,.06);
+    }
+    .li-dot{
+      width:8px;height:8px;border-radius:99px;
+      background: linear-gradient(90deg, var(--blue), var(--red));
+      opacity:.95;
+    }
+
+    /* NEWS */
+    .news-post{
+      padding: 16px;
+      border-radius: 18px;
+      border: 1px solid rgba(255,255,255,.12);
+      background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.03));
+      box-shadow: 0 16px 55px rgba(0,0,0,.35);
+      overflow:hidden;
+      display:grid;
+      grid-template-columns: 1fr 1.1fr;
+      gap: 14px;
+      align-items:stretch;
+    }
+    @media (max-width: 860px){
+      .news-post{grid-template-columns:1fr}
+    }
+    .news-image{
+      border-radius: 16px;
+      overflow:hidden;
+      border: 1px solid rgba(255,255,255,.10);
+      background: rgba(0,0,0,.16);
+      min-height: 220px;
+    }
+    .news-image img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+    }
+    .news-content{
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+      padding: 6px 4px;
+    }
+    .news-badge{
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      padding:8px 12px;
+      border: 1px solid rgba(255,255,255,.12);
+      background: rgba(0,0,0,.18);
+      border-radius:999px;
+      font-size:12px;
+      color:var(--muted);
+      width: fit-content;
+    }
+    .news-content h3{
+      margin:0;
+      font-size: 20px;
+      letter-spacing:-.2px;
+      line-height:1.2;
+    }
+    .news-content p{
+      margin:0;
+      color: var(--muted);
+      font-size: 13.5px;
+      line-height: 1.7;
+      max-width: 65ch;
+    }
+
+    /* CONTACT */
+    .contact-card{
+      padding: 18px;
+      border-radius: 18px;
+      border: 1px solid rgba(255,255,255,.12);
+      background: rgba(0,0,0,.14);
+      display:flex;
+      flex-wrap:wrap;
+      gap: 14px;
+      align-items:flex-start;
+      justify-content:space-between;
+    }
+    .contact-card strong{
+      display:block;
+      font-size: 14px;
+      margin-bottom: 6px;
+    }
+    .contact-item{
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.65;
+    }
+    .contact-item a{
+      color: rgba(255,255,255,.86);
+      border-bottom: 1px solid rgba(255,255,255,.18);
+    }
+    .contact-item a:hover{
+      border-bottom-color: rgba(255,255,255,.32);
+    }
+
+    /* FOOTER */
+    footer{
+      padding: 34px 0 46px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+    .footer-card{
+      padding: 16px;
+      border-radius: 18px;
+      border: 1px solid rgba(255,255,255,.10);
+      background: rgba(0,0,0,.14);
+      display:flex;
+      align-items:flex-start;
+      justify-content:space-between;
+      gap: 12px;
+      flex-wrap:wrap;
+    }
+    .line{
+      height:1px;
+      background: rgba(255,255,255,.08);
+      margin: 18px 0 0;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="grid-overlay"></div>
+  <div class="wire-border" aria-hidden="true"></div>
+
+  <div class="wrap">
+    <!-- NAV -->
+    <header class="nav">
+      <div class="container">
+        <div class="nav-inner">
+          <a class="brand" href="#top" aria-label="Cyber Spiders Home">
+            <div class="mark" aria-hidden="true">
+              <img src="assets/logo.png" alt="Cyber Spiders logo" />
+            </div>
+            <div class="title">
+              <strong>Cyber Spiders</strong>
+              <span>University of Richmond</span>
+            </div>
+          </a>
+
+          <nav class="nav-links" aria-label="Primary">
+            <a href="#mission">Mission</a>
+            <a href="#whatwedo">What We Do</a>
+            <a href="#leadership">Leadership</a>
+            <a href="#news">Latest News</a>
+            <a href="#contact">Contact</a>
+          </nav>
+        </div>
+      </div>
+    </header>
+
+    <!-- HERO -->
+    <main id="top" class="hero">
+      <div class="container">
+        <div class="hero-logo">
+          <img src="assets/logo.png" alt="Cyber Spiders logo large" />
+        </div>
+
+        <div class="card hero-main">
+          <div class="kicker"><span class="dot"></span> Ethical security. Hands-on learning. Real community.</div>
+
+          <h1>Cyber Spiders</h1>
+          <p class="lead">
+            Cyber Spiders is an inclusive cybersecurity community at the University of Richmond. We help students learn,
+            practice, and apply ethical security skills through hands-on experience and collaboration.
+          </p>
+
+          <div class="cta-row">
+            <a class="btn btn-primary" href="#contact">Reach out</a>
+            <a class="btn" href="#leadership">Meet leadership</a>
+          </div>
+        </div>
+
+        <div class="hero-grid" style="margin-top:18px;">
+          <section class="card hero-side" style="padding:18px;">
+            <div class="section-title" style="margin:0 0 12px;">
+              <h2 id="mission" style="font-size: clamp(26px, 3vw, 38px); margin:0;">Mission</h2>
+              <p style="max-width:72ch;">
+                To build an inclusive cybersecurity community at the University of Richmond that empowers students to learn,
+                practice, and apply ethical security skills through hands-on experience and collaboration, while supporting
+                students entering the cybersecurity field.
+              </p>
+            </div>
+
+            <div class="grid-3" style="margin-top:6px;">
+              <div class="side-block">
+                <h3>Our mission</h3>
+                <p>
+                  Build an inclusive, ethical, hands-on cybersecurity community at Richmond designed for beginners and future
+                  professionals alike.
+                </p>
+              </div>
+
+              <div class="side-block">
+                <h3>Who it is for</h3>
+                <p>
+                  Any UR student curious about cybersecurity. No prior experience is required. If you want to learn, you belong here.
+                </p>
+              </div>
+
+              <div class="side-block">
+                <h3>What you will gain</h3>
+                <p>
+                  Practical skills, projects, mentorship, and a community that supports your path toward internships and careers.
+                </p>
+              </div>
+            </div>
+          </section>
+
+          <section class="card hero-side" style="padding:18px;">
+            <div class="section-title" style="margin:0 0 12px;">
+              <h2 style="font-size: clamp(26px, 3vw, 38px); margin:0;">Quick Focus</h2>
+              <p>What we prioritize in meetings, workshops, and projects.</p>
+            </div>
+
+            <div class="side-block">
+              <h3>Ethical practice</h3>
+              <p>
+                We learn security the right way. Skills are built through authorized, responsible, and respectful practice.
+              </p>
+            </div>
+
+            <div class="side-block">
+              <h3>Hands-on learning</h3>
+              <p>
+                Workshops, labs, and challenges that teach fundamentals and apply them to real scenarios.
+              </p>
+            </div>
+
+            <div class="side-block">
+              <h3>Career support</h3>
+              <p>
+                A clear path toward portfolios, interview readiness, and connections in the cybersecurity field.
+              </p>
+            </div>
+          </section>
+        </div>
+      </div>
+    </main>
+
+    <!-- WHAT WE DO -->
+    <section id="whatwedo">
+      <div class="container">
+        <div class="section-title">
+          <h2>What We Do</h2>
+          <p>
+            We focus on practical learning and ethical application, building skills you can use and confidence you can carry.
+          </p>
+        </div>
+
+        <div class="grid-3">
+          <div class="mini">
+            <div class="tag"><span class="chip"></span> Hands-on</div>
+            <h3>Workshops and labs</h3>
+            <p>Guided sessions that teach foundations and tools, from beginner concepts to real techniques.</p>
+          </div>
+
+          <div class="mini">
+            <div class="tag"><span class="chip"></span> Practice</div>
+            <h3>CTFs and challenges</h3>
+            <p>Structured challenges that sharpen problem-solving, technical intuition, and teamwork.</p>
+          </div>
+
+          <div class="mini">
+            <div class="tag"><span class="chip"></span> Community</div>
+            <h3>Collaboration and support</h3>
+            <p>A welcoming group that helps you learn faster, build projects, and prepare for internships and careers.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LEADERSHIP -->
+    <section id="leadership">
+      <div class="container">
+        <div class="section-title">
+          <h2>Leadership</h2>
+          <p>
+            The executive team runs operations, programming, and outreach for Cyber Spiders.
+          </p>
+        </div>
+
+        <div class="team-grid">
+          <div class="person">
+            <div class="headshot">
+              <img src="assets/brandon.jpg" alt="Brandon Núñez headshot" />
+            </div>
+            <div>
+              <strong>Brandon Núñez</strong>
+              <span class="role">President</span>
+            </div>
+            <p class="bio">
+              Leads the organization’s vision, meeting structure, and partnerships. Responsible for keeping programming consistent,
+              expanding opportunities for members, and representing Cyber Spiders across campus.
+            </p>
+            <div class="person-links">
+              <a class="linkedin" href="https://www.linkedin.com/in/brandon-n%C3%BA%C3%B1ez-6a50a628a/" target="_blank" rel="noopener">
+                <span class="li-dot" aria-hidden="true"></span> LinkedIn
+              </a>
+            </div>
+          </div>
+
+          <div class="person">
+            <div class="headshot">
+              <img src="assets/ronald.jpg" alt="Ronald Wurster headshot" />
+            </div>
+            <div>
+              <strong>Ronald Wurster</strong>
+              <span class="role">Executive Vice President</span>
+            </div>
+            <p class="bio">
+              Oversees execution across events and internal operations. Supports project planning, member development, and coordination
+              so workshops and initiatives stay organized and high impact.
+            </p>
+            <div class="person-links">
+              <a class="linkedin" href="https://www.linkedin.com/in/ronald-wurster-63a0a6303/" target="_blank" rel="noopener">
+                <span class="li-dot" aria-hidden="true"></span> LinkedIn
+              </a>
+            </div>
+          </div>
+
+          <div class="person">
+            <div class="headshot">
+              <img src="assets/leif.jpg" alt="Leif Sunde headshot" />
+            </div>
+            <div>
+              <strong>Leif Sunde</strong>
+              <span class="role">CFO</span>
+            </div>
+            <p class="bio">
+              Manages budgeting, funding needs, and financial planning. Keeps spending transparent and ensures the club can support
+              events, tools, and learning resources responsibly.
+            </p>
+            <div class="person-links">
+              <a class="linkedin" href="https://www.linkedin.com/in/leif-sunde/" target="_blank" rel="noopener">
+                <span class="li-dot" aria-hidden="true"></span> LinkedIn
+              </a>
+            </div>
+          </div>
+
+          <div class="person">
+            <div class="headshot">
+              <img src="assets/ty.jpg" alt="Ty Russo headshot" />
+            </div>
+            <div>
+              <strong>Ty Russo</strong>
+              <span class="role">Vice President of Brand Development</span>
+            </div>
+            <p class="bio">
+              Builds the club’s public presence and brand standards across platforms. Develops visuals, messaging, and web content that
+              reflect Cyber Spiders as a credible, student-first cybersecurity community.
+            </p>
+            <div class="person-links">
+              <a class="linkedin" href="https://www.linkedin.com/in/ty-russo/" target="_blank" rel="noopener">
+                <span class="li-dot" aria-hidden="true"></span> LinkedIn
+              </a>
+            </div>
+          </div>
+
+          <div class="person">
+            <div class="headshot">
+              <img src="assets/noah.jpg" alt="Noah Tice-Kepner headshot" />
+            </div>
+            <div>
+              <strong>Noah Tice-Kepner</strong>
+              <span class="role">Vice President of Marketing</span>
+            </div>
+            <p class="bio">
+              Drives awareness, recruitment, and communications. Plans outreach campaigns and promotes events to ensure students know
+              when and how to get involved.
+            </p>
+            <div class="person-links">
+              <a class="linkedin" href="https://www.linkedin.com/in/noah-tice-kepner/" target="_blank" rel="noopener">
+                <span class="li-dot" aria-hidden="true"></span> LinkedIn
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LATEST NEWS -->
+    <section id="news">
+      <div class="container">
+        <div class="section-title">
+          <h2>Latest News</h2>
+          <p>
+            Updates and announcements will be posted here.
+          </p>
+        </div>
+
+        <!-- FIX #3: Merry Christmas post with attached image -->
+        <div class="news-post">
+          <div class="news-image">
+            <img src="assets/holiday.png" alt="Cyber Spiders holiday post" />
+          </div>
+          <div class="news-content">
+            <div class="news-badge"><span class="dot"></span> Announcement</div>
+            <h3>Merry Christmas and happy holidays from the Cyber Spiders</h3>
+            <p>
+              Wishing the University of Richmond community a safe and relaxing break. We look forward to seeing you in the new year.
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+      <div class="container">
+        <div class="section-title">
+          <h2>Contact</h2>
+          <p>
+            Reach out to learn more about the club, upcoming meetings, and how to join.
+          </p>
+        </div>
+
+        <div class="contact-card">
+          <div>
+            <strong>Club contact</strong>
+            <div class="contact-item">
+              Email: <a href="mailto:brandon.nunez@richmond.edu">brandon.nunez@richmond.edu</a><br />
+              Phone: <a href="tel:16109444320">6109444320</a><br /><br />
+
+              <!-- FIX #2: club LinkedIn link for how to get involved -->
+              LinkedIn: <a href="https://www.linkedin.com/company/cyberspiders/about/?viewAsMember=true" target="_blank" rel="noopener">
+                Cyber Spiders
+              </a>
+            </div>
+          </div>
+
+          <div>
+            <strong>Location</strong>
+            <div class="contact-item">
+              University of Richmond<br />
+              Meeting details will be posted in Latest News.
+            </div>
+          </div>
+
+          <div>
+            <a class="btn btn-primary" href="#top">Back to top</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+      <div class="container">
+        <div class="footer-card">
+          <div>
+            <div style="font-weight:600; color:var(--text); margin-bottom:6px;">Cyber Spiders</div>
+            <div>University of Richmond</div>
+          </div>
+          <div style="text-align:right; min-width:220px;">
+            <div>© <span id="year"></span> Cyber Spiders</div>
+            <div style="margin-top:6px;">Built with raw HTML and CSS</div>
+          </div>
+        </div>
+        <div class="line"></div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
